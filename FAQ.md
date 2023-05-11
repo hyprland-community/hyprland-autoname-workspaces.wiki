@@ -33,3 +33,34 @@ workspace = "{id}:<span color='white'>{delim}{clients}</span>"
 The result is the expected behavior:
 
 ![image](https://github.com/hyprland-community/hyprland-autoname-workspaces/assets/1177900/0cfac543-30a5-4c46-b0d8-b07ba68d51a1)
+
+
+## Waybar workspace not clickable ? 
+
+You need the good patch until it is not yet in flake/AUR package https://aur.archlinux.org/packages/waybar-hyprland-git#comment-912717
+
+```patch
+diff --git a/src/modules/wlr/workspace_manager.cpp b/src/modules/wlr/workspace_manager.cpp
+index 6a496e6f..51ea8f25 100644
+--- a/src/modules/wlr/workspace_manager.cpp
++++ b/src/modules/wlr/workspace_manager.cpp
+@@ -6,6 +6,7 @@
+
+ #include <algorithm>
+ #include <iterator>
++#include <regex>
+ #include <stdexcept>
+ #include <vector>
+
+@@ -511,7 +512,9 @@ auto Workspace::handle_clicked(GdkEventButton *bt) -> bool {
+   if (action.empty())
+     return true;
+   else if (action == "activate") {
+-    zext_workspace_handle_v1_activate(workspace_handle_);
++    const std::string sanitized_name = std::regex_replace(name_, std::regex("'"), "'\\''");
++    const std::string command = "hyprctl dispatch workspace '" + sanitized_name + "'";
++    system(command.c_str());
+   } else if (action == "close") {
+     zext_workspace_handle_v1_remove(workspace_handle_);
+   } else {
+```
