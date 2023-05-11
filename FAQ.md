@@ -37,7 +37,7 @@ The result is the expected behavior:
 
 ## Waybar workspace not clickable ? 
 
-You need the good patch until it is not yet in flake/AUR package https://aur.archlinux.org/packages/waybar-hyprland-git#comment-912717
+You need the good waybar patch until it is not yet in flake/AUR package https://aur.archlinux.org/packages/waybar-hyprland-git#comment-912717
 
 ```patch
 diff --git a/src/modules/wlr/workspace_manager.cpp b/src/modules/wlr/workspace_manager.cpp
