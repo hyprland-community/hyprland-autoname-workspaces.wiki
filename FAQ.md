@@ -69,5 +69,5 @@ index 6a496e6f..51ea8f25 100644
 
 ## Formatters config example
 
-Can be find here `https://github.com/hyprland-community/hyprland-autoname-workspaces/blob/main/config.toml.example`.
+Can be find [here](https://github.com/hyprland-community/hyprland-autoname-workspaces/blob/main/config.toml.example).
 Feel free to share your config !
