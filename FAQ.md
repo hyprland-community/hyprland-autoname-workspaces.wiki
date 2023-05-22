@@ -37,6 +37,10 @@ The result is the expected behavior:
 
 ## Waybar workspace not clickable ? 
 
+> With the last hyprland master branch and waybar with experimental flag on, without a patch, it should now just works !
+
+Otherwise, the legacy way was:
+
 > In order to be able to click on a workspace using `<span>` class tuning in our formatter, like this issue https://github.com/hyprland-community/hyprland-autoname-workspaces/issues/51
 
 You need the good waybar patch until it is not yet in flake/AUR package https://aur.archlinux.org/packages/waybar-hyprland-git#comment-912717
